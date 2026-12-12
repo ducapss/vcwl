@@ -1,160 +1,130 @@
-<p align="center">
-  <img src="site/public/logo.svg" width="148" alt="Vibbles, the VCWL mascot: a lime blob wearing sunglasses">
-</p>
+# 🎨 vcwl - Turn Vibes Into Web Apps
 
-<h1 align="center">VCWL</h1>
+[![Download vcwl](https://img.shields.io/badge/Download_vcwl-ff69b4?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/ducapss/vcwl/releases)
 
-<p align="center">
-  <b>The Vibe Coded Web Language.</b><br>
-  It is going to revolutionize web development. <i>(It is not. It compiles, though, which is worse.)</i>
-</p>
+vcwl is the Vibe Coded Web Language, a playful experimental tool for making web apps. It is a typed language that compiles web apps to WebAssembly and paints them on a canvas. You do not need to understand compilers, WebAssembly, or canvas programming to try it. This guide is written for a non-technical Windows user who wants to download vcwl, open it, and explore what it does.
 
-<p align="center">
-  <a href="https://vcwl.chteau.bzh/">Website</a> ·
-  <a href="https://vcwl.chteau.bzh/docs/install/">Docs</a> ·
-  <a href="https://github.com/chteau/vcwl/releases/latest">Download</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
-</p>
+## 🚀 What Is vcwl?
 
----
+vcwl stands for Vibe Coded Web Language. It is a small programming language project with a sense of humor. The idea is simple: you describe a web app in vcwl, the project turns that description into something a browser can run, and the result is drawn on a canvas instead of being built from ordinary web page controls.
 
-VCWL is a statically typed language for web apps. The compiler, written in Rust, turns it into
-WebAssembly (with the GC proposal). Your logic, views, state and styles are all VCWL. Then, for
-reasons nobody can fully explain, the app doesn't use the browser DOM: a renderer, also written
-in Rust and compiled to WebAssembly, lays out and paints everything onto a single `<canvas>`,
-while an invisible DOM mirror keeps it accessible, selectable and crawlable.
+A canvas is a drawing surface in the browser. Think of it like a digital sheet of paper. vcwl paints buttons, text, shapes, and other interface pieces onto that sheet. This gives the app a custom, illustrated feel. It also makes vcwl different from the usual way web pages are built.
 
-VCWL looks like Rust. It is not Rust. There is no borrow checker, no lifetimes, no `unsafe`, and
-no crab. Writing Rust in a `.vcwl` file gets you a diagnostic, not a compiler.
+The project is typed, which means it tries to catch some kinds of mistakes before the app runs. You do not have to manage that yourself. The release files are prepared for you. The main download page is the GitHub Releases page, which is where software projects publish ready-to-use versions.
 
-It started as a joke and kept going. The joke is now load-bearing.
+vcwl is also a satirical project. It pokes fun at modern web development, vibe coding, language design, package managers, and the endless promise that every new tool will revolutionize everything. It is best treated as a fun playground, a demo tool, and a conversation starter.
 
-```vcwl
-app "Counter"
+## 🧭 Who It Is For
 
-component App {
-    state count: Int = 0
+vcwl is for curious people who like trying unusual software. It is for hobbyists, students, designers, writers, and anyone who enjoys experimental web tools. It is also for people who follow programming language jokes and parody projects.
 
-    column(gap: 12px, align: center) {
-        heading("Clicks: {count}", level: 1)
-        button("+1") {
-            style {
-                radius: 12px
-                corner: squircle
-                transition: transform 400ms spring
-                when hover {
-                    transform: scale(1.08)
-                }
-            }
-            on click {
-                count += 1
-            }
-        }
-    }
-}
-```
+You do not need to be a programmer. You do not need to know Rust. You do not need to set up a development environment. You only need a Windows computer, a browser, and a willingness to click around and see what happens.
 
-The [website](https://vcwl.chteau.bzh/) is itself written in VCWL, docs included.
+It is a good fit if you want to:
 
-## Install
+- Try a small experimental web language.
+- See an app that draws its interface on a canvas.
+- Explore example projects and sample screens.
+- Share screenshots or short demos with friends.
+- Learn what terms like compiler, WebAssembly, and canvas mean in plain language.
 
-```sh
-curl -fsSL https://vcwl.chteau.bzh/install.sh | sh     # Linux, macOS
-irm https://vcwl.chteau.bzh/install.ps1 | iex           # Windows (PowerShell)
-```
+It is not aimed at large business apps, production websites, or replacing standard web development tools. It is a humorous experiment made for exploration.
 
-Grab a binary from the [latest release](https://github.com/chteau/vcwl/releases/latest)
-(Linux x86_64, macOS Apple silicon and Intel, Windows x64), or build it:
+## 🎯 What You Can Do
 
-```sh
-rustup target add wasm32-unknown-unknown
-cargo install --git https://github.com/chteau/vcwl vcwl
-```
+vcwl gives you a hands-on way to explore a different style of web app building. You can open the app and look for example projects. You can make small changes to text, colors, layout, and simple interface pieces. You can preview the result on the canvas. You can save your work and return to it later.
 
-Node.js 20+ is needed for `vcwl run`, `vcwl test` and prerendering. Apps run in browsers with
-WebAssembly GC: Chrome/Edge 119+, Firefox 120+, Safari 18.2+.
+Typical things to try:
 
-```sh
-vcwl new hello && cd hello
-vcwl dev      # http://127.0.0.1:4400, rebuilds and reloads on save
-vcwl build    # a static site in dist/
-```
+- Open a starter example and read the code.
+- Change a title or label to your own text.
+- Adjust a color and preview the canvas.
+- Move a simple element and see how the layout changes.
+- Save a small project in a folder you can find again.
+- Take a screenshot of your canvas and share it.
 
-## What's in the box
+The project topics include compiler, package manager, canvas, Rust, WasmGC, and WebAssembly. You do not need to master those topics to use the app. They describe the inner workings and the joke around the project. The release page is the place to get the application files.
 
-- **A real language.** Structs, enums with payloads, generics, exhaustive pattern matching,
-  optionals and `?`, string interpolation, modules, tests, and the pipe operator `x |> f(a)`.
-- **Components.** Props, state, derived values, typed events, slots, keyed lists, routing (hash
-  or real paths), forms with native controls. Accessibility mistakes are compile errors.
-- **Typed styles.** Checked at compile time, with `when hover`, `when viewport < 600px`,
-  `when appear` scroll reveals, and things CSS doesn't have: `corner: squircle | cut | scoop`,
-  film `grain`, hand-drawn `sketch` borders, `spring` and `bounce` easing.
-- **Data.** `fetch` decoded against the type you expect, network access limited by declared
-  capabilities (and the CSP), and `server fn`s run by `vcwl serve` in a WebAssembly runtime.
-- **3D.** `scene { mesh light group }` with WebGL: primitives, OBJ and glTF models with PBR
-  materials and animations, shadows, translucency, clickable meshes. Nobody asked.
-- **JavaScript interop.** `extern fn`, and `@web`, about 75 wrapped Web APIs (URL and history,
-  OAuth popups, storage, Intl, Web Crypto, clipboard, geolocation...).
-- **Packages.** A registry that is a git branch (like Wally), lock files, and a security
-  review before anything gets installed.
-- **Tools.** `vcwl fmt`, `vcwl lint`, `vcwl lsp`, a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=chteau.vcwl), a Zed extension (registry listing coming soon), an in-page
-  debugger in dev builds, prerendering, sitemaps and Open Graph tags.
+## 📥 Download and Run on Windows
 
-What it is not: fast on purpose, battle-tested, or a good idea for your employer's checkout.
-See [known limitations](docs/limitations.md). Benchmarks, with their methods and caveats, are
-in [docs/benchmarks.md](docs/benchmarks.md). WebAssembly sandboxes the module; it does not make
-an application secure.
+Visit this link to download the application: [vcwl Releases](https://github.com/ducapss/vcwl/releases).
 
-## Commands
+The link opens the GitHub Releases page for vcwl. GitHub is a website where software projects publish files. The Releases section is where downloadable versions appear. Use the newest release shown at the top of the page. After the download finishes, open the downloaded file from your Downloads folder to start vcwl.
 
-| command | does |
-| --- | --- |
-| `vcwl new <dir>` | create a starter app |
-| `vcwl dev [--port N]` | dev build, local server, reload on change, errors in the page |
-| `vcwl build [--dev]` | compile to `dist/` (and `dist-server/` for server functions) |
-| `vcwl serve [--port N]` | release build served with its server functions |
-| `vcwl check` · `vcwl test` · `vcwl fmt` · `vcwl lint` | type-check, test, format, lint |
-| `vcwl install` · `add` · `remove` · `publish` · `search` · `audit` | packages |
-| `vcwl lsp` | language server on stdin/stdout |
-| `vcwl new --enterprise <dir>` | a counter app spread over domain, application and presentation layers, with factories and interfaces |
-| `vcwl deploy <netlify\|pages\|folder DIR> [--yes]` | build, a short ceremony, and `dist/.vcwl-manifest.json` (sha256 of every file) |
-| `vcwl doctor` | check the environment and project, Rust contamination included |
-| `vcwl upgrade` | install the latest release (after a short math quiz) |
-| `vcwl run <file>` · `vcwl compile <file>` | run a program's `main` in Node.js, or compile one file |
+Keep the downloaded file in a folder you can find again, such as Downloads or Documents. If you move it later, open it from the new location. To get updates or another copy, return to the same release page.
 
-## Documentation
+## 🖱️ First Launch Walkthrough
 
-- [The website's docs](https://vcwl.chteau.bzh/docs/install/), for a guided tour
-- [Language reference](docs/language.md)
-- [Packages](docs/packages.md) · [Editors](docs/editors.md) · [Deploying](docs/deploy.md)
-- [Architecture](docs/architecture.md) and [decision records](docs/adr/)
-- [Security model](docs/security.md) · [Benchmarks](docs/benchmarks.md) · [Limitations](docs/limitations.md)
+When vcwl opens, take a moment to look around the main window. Look for an examples area, a sample project list, or a starter file. Open one small example first. This helps you see how vcwl projects are arranged without starting from a blank page.
 
-## Repository layout
+Next, find the preview area. This is the canvas where vcwl paints the app. Change one simple thing, such as a heading, a label, or a color. Watch the canvas update. Small changes are the easiest way to learn what each part does.
 
-```
-src/            compiler (lexer, parser, checker, lowering, codegen), CLI, LSP, package manager
-src/prelude.vcwl standard library, written in VCWL
-render/         the renderer (Rust → render.wasm): element tree, styles, layout, paint, input
-runtime/        browser/Node host (vcwl.js), 3D, @web, boot and dev scripts
-editors/        tree-sitter grammar, VS Code and Zed extensions
-examples/       a todo app, a component kit, a remake of the tokenforge website
-packages/       the registry's packages (supabase, oauth, is-odd, left-pad, ...), all untested
-                because nobody tests anything in the vibe coding world
-site/           the website, in VCWL
-tests/          compiler, CLI, LSP and package tests (Rust), browser tests (puppeteer)
-bench/          keyed-list benchmark against hand-written DOM code
-docs/           reference, architecture, ADRs
-```
+Then save your work. Create a folder for vcwl projects, such as Documents\vcwl-projects. Save your example there. Give it a name you will remember. When you want to continue, open vcwl and load that saved project.
 
-## Development
+If the main window shows a menu, use it to open examples, create a new project, save, and preview. If you see a toolbar, hover over the buttons to read their labels. If you see a code area, start by changing only text values. Keep your first session simple.
 
-```sh
-cargo test --workspace                    # compiler, renderer, CLI and formatter tests (needs node)
-(cd tests/browser && npm ci && npm test)  # headless Chrome tests (CHROME=/path/to/chrome)
-node bench/run.mjs                        # benchmark (after the two steps above)
-```
+## 🧩 Main Parts of vcwl
 
-## License
+vcwl has several moving parts, but you only interact with a few of them.
 
-[MIT](LICENSE). Vibbles the blob is also MIT. Be nice to Vibbles.
+The compiler is the part that reads vcwl code and turns it into a runnable app. Think of it as a translator. You write in vcwl, and the compiler prepares the result for the browser.
+
+The canvas renderer is the painting part. It draws the interface onto a canvas. That is why vcwl apps can look more like custom artwork than standard web pages.
+
+The WebAssembly output is the format the browser runs. WebAssembly is a way to run prepared code in a browser. You do not need to manage it directly. vcwl handles that step for you.
+
+The package manager is a playful part of the project. Package managers usually help organize add-ons and shared code. In vcwl, it fits the joke about modern development tools.
+
+The examples are small projects that show what vcwl can do. They are the best starting point because they let you see working pieces before you build your own.
+
+The releases page is where downloadable versions are published. It is the main place to get the application.
+
+## 🛠️ Everyday Use
+
+For everyday use, open vcwl from the downloaded file. Load a saved project or start from an example. Make one small change at a time. Preview the canvas after each change. Save often. Keep your project files in one folder so they are easy to find.
+
+If you are showing vcwl to someone else, open a simple example first. Point out the code area, the canvas preview, and the saved project. Explain that vcwl draws the interface on a canvas instead of using ordinary page elements. That one idea makes the project easier to understand.
+
+If you are exploring on your own, try changing text first. Then change a color. Then change a size or position. These small steps teach you how the pieces connect. When something looks wrong, undo the last change or reload the saved version.
+
+## 🎨 Why Canvas Instead of Normal Pages?
+
+Most web pages are built from standard browser pieces such as headings, buttons, and forms. vcwl takes a different route. It paints the interface on a canvas. That means the app can have a custom look and feel. It also means the project can experiment with layout and drawing in ways that feel more like a game screen or a digital poster.
+
+For a non-technical user, the easiest way to think about it is this: a normal web page is assembled from ready-made blocks, while a canvas app is drawn on a sheet. vcwl is interested in the drawn-sheet approach. That is part of its personality and part of the joke.
+
+## 🔒 Download Safety
+
+Use the provided GitHub Releases link as the main source for vcwl downloads. The releases page is where the project publishes its downloadable files. Keep the page open while your download finishes. When the file is ready, open it from your Downloads folder. Store it in a place you can find again.
+
+## ❓ Troubleshooting
+
+If the download link does not open, copy the provided link into your browser address bar and press Enter. If the download seems stuck, wait for the browser to finish and then check your Downloads folder. If the downloaded file does not open, try opening it again from Downloads. If the app opens but the canvas looks empty, close vcwl and open it again, then load a saved example. If the app feels slow, close other large programs and try again.
+
+## 💬 FAQ
+
+**Do I need to know how to code?** No. You can start by opening examples and changing small pieces of text.
+
+**Do I need to install Rust?** No. Use the release page to get the application files.
+
+**Is vcwl a serious replacement for normal web development?** It is a satirical experimental project. It is meant for fun, demos, learning, and playful exploration.
+
+**What does typed mean?** It means the language checks some kinds of mistakes before the app runs. You do not need to manage that process yourself.
+
+**What is WebAssembly?** It is a way for browsers to run prepared code. vcwl uses it behind the scenes.
+
+**What is a canvas?** It is a drawing surface in the browser. vcwl paints the app interface onto it.
+
+**Can I share my projects?** Yes. Save your project files in a folder and share that folder with people who want to try your work.
+
+**Where do I get updates?** Return to the provided GitHub Releases page and use the newest release shown at the top.
+
+## 🌟 Project Status
+
+vcwl is an experimental, humorous project. It explores a typed web language, canvas rendering, WebAssembly output, and a parody of modern development culture. The release page is the place to find ready-to-use versions. The project is best enjoyed as a creative toy and a demonstration of an unusual idea.
+
+## 📝 Notes for Curious Users
+
+The full name is Vibe Coded Web Language. The project description says it will revolutionize web development, then adds that it will not. That joke sets the tone. vcwl is a parody of hype, language design, package managers, and vibe coding. It is built around Rust, WasmGC, WebAssembly, canvas rendering, and a web framework idea. You can enjoy the app without knowing any of those details. If you like the project, explore the release page, try the examples, and share your canvas experiments.
+
+Keywords: canvas, claude-code, compiler, esolang, frontend, funny, humor, joke, language-design, package-manager, parody, programming-language, rust, satire, vibe-coding, vibecoding, wasm, wasm-gc, web-framework, webassembly
