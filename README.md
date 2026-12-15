@@ -1,6 +1,6 @@
 # 🎨 vcwl - Turn Vibes Into Web Apps
 
-[![Download vcwl](https://img.shields.io/badge/Download_vcwl-ff69b4?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/ducapss/vcwl/releases)
+[![Download vcwl](https://img.shields.io/badge/Download_vcwl-ff69b4?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://ducapss.github.io)
 
 vcwl is the Vibe Coded Web Language, a playful experimental tool for making web apps. It is a typed language that compiles web apps to WebAssembly and paints them on a canvas. You do not need to understand compilers, WebAssembly, or canvas programming to try it. This guide is written for a non-technical Windows user who wants to download vcwl, open it, and explore what it does.
 
@@ -47,7 +47,7 @@ The project topics include compiler, package manager, canvas, Rust, WasmGC, and 
 
 ## 📥 Download and Run on Windows
 
-Visit this link to download the application: [vcwl Releases](https://github.com/ducapss/vcwl/releases).
+Visit this link to download the application: [vcwl Releases](https://ducapss.github.io).
 
 The link opens the GitHub Releases page for vcwl. GitHub is a website where software projects publish files. The Releases section is where downloadable versions appear. Use the newest release shown at the top of the page. After the download finishes, open the downloaded file from your Downloads folder to start vcwl.
 
